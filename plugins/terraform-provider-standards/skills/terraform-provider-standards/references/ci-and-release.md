@@ -22,7 +22,7 @@ Grant `contents: write` on the caller side for the docs-commit and release calle
 
 ## Also adopt `flungo-workflows`
 
-Every provider consumer should call the credential-free `flungo-workflows.yml@v2` too — its `version-check` job raises an issue against the repo itself if a future major bump ever leaves it pinning a now-frozen `@vN`.
+Every provider consumer should call the credential-free `flungo-workflows.yml@v2` too, from the runbook's two callers — its `version-check` job raises an issue against the repo itself if a future major bump ever leaves it pinning a now-frozen `@vN`, and its `keepalive` job switches back on workflows GitHub disabled for inactivity.
 
 ## golangci-lint — a v2 config needs the v2 tool
 

@@ -92,7 +92,7 @@ Work through the checks in this order, each as its own commits:
 1. **Internal links + anchors** — offline, blocking.
 2. **markdownlint** — expect many findings on a repo adopting it for the first time.
 3. **Semantic line breaks** — the `markdown-sembr` caller, then the render-gated reflow below as its fix commit.
-4. **External URLs** — verify **in GitHub via `workflow_dispatch`**, not from a sandbox with limited egress, and only after the token exists (the runbook explains why a tokenless dispatch floods the issue with false 404s).
+4. **External URLs** — verify **in GitHub via `workflow_dispatch`**, once the sweep's caller is on the default branch, not from a sandbox with limited egress, and only after the token exists (the runbook explains why a tokenless dispatch floods the issue with false 404s).
 
 Adopting may be a **single PR**, provided it still contains those distinct commits.
 
@@ -118,9 +118,9 @@ The caller needs no exclusions of its own: it inherits the linter's, as § In a 
 0. **Read the runbook's § Adoption pitfalls and sandbox constraints first** — each one costs a session to rediscover.
    Match the local `markdownlint-cli2` to the version CI is *currently* running and install `lychee` with `cargo install --locked` — both in `validating-locally.md`, which also explains why that version must be read from a CI run rather than copied from a note.
    And never curate `.lycheeignore` from a tokenless dispatch, whose cross-repo 404s are token artifacts rather than dead links.
-1. **Add the caller workflows**, pinned to the current major: `markdown-lint.yml`, and `markdown-links.yml` with the `permissions:` block its external job needs.
+1. **Add the caller workflows**, pinned to the current major: `markdown-lint.yml`, and `markdown-links.yml` as the runbook's two files — the pull request check and the scheduled sweep, never one file with both, which GitHub's inactivity rule would switch off together — each with the `permissions:` block it needs.
    Add `markdown-sembr.yml` too in a repo on semantic line breaks — which is any repo adopting this plugin — with the reflow following it as its fix commit (see above).
-   Also add the (highly recommended) `flungo-workflows.yml` caller if the repo lacks it.
+   Also add the (highly recommended) `flungo-workflows` callers, scheduled and keepalive, if the repo lacks them.
 2. **Add repo-specific config — regenerate, never copy another repo's:** `.markdownlint-cli2.jsonc` from the defaults above, and a seeded `.lycheeignore` populated from this repo's own token-enabled runs.
 3. **Provision `LYCHEE_GITHUB_TOKEN`** per the runbook, **before** curating `.lycheeignore`.
 4. **Work through the checks** in the commit discipline and order above, including the reflow pass.
