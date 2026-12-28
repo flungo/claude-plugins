@@ -9,7 +9,7 @@ This is the canonical shape; use it verbatim.
 # ADR-NNN: Title
 
 - **Date:** YYYY-MM-DD
-- **Status:** Proposed | Accepted | Superseded by ADR-MMM | Deprecated
+- **Status:** Proposed | Accepted | Superseded by ADR-MMM[, ADR-NNN] | Deprecated
 
 ## Context
 
@@ -91,10 +91,47 @@ It carries a one-row-per-ADR table (number, title, status) and the template abov
 
 > **🤖 Agent** — every time you add an ADR or change an ADR's status (including marking one superseded), update its row in `docs/decisions/README.md` in the **same commit** — and, on supersession, add both the new row and the status change to the old row.
 
+## One decision, kept short
+
+An ADR is the unit that gets superseded, so it holds exactly as much as one supersession should remove.
+A short record is also one a reviewer can check against the decision it names.
+
+**One decision: the smallest part you could revoke on its own.**
+If a later decision could reverse one part of an ADR and leave another standing, those parts are separate ADRs.
+Write one ADR for each, linked to each other, even when they land in the same PR.
+This holds when one decision depends on the other, such as a token's rotation schedule and the lifetime it is set from.
+Each could still be revisited without the other, so the dependent ADR links to the one it relies on rather than being folded into it.
+
+**The title states the decision, and the Decision section opens with it.**
+Everything else in the section supports that sentence.
+A second bold imperative that would still stand without the first is a second ADR.
+
+**Aim for 500 words or fewer; past 800, trim or split.**
+Count from `## Context` to the end of `## Consequences`.
+Both numbers are soft and nothing checks them: some decisions cannot be stated in fewer words without losing what matters.
+An ADR over the second number says why in its PR description.
+
+**Keep only the decision record in the ADR.**
+Material that grows an ADR without adding to the decision has a home of its own, which the ADR links to:
+
+| Material | Where it goes |
+| --- | --- |
+| Investigation evidence, captures, reproductions | An incident report or a reference doc |
+| Rollout order, migration steps, sequencing a change across repos | A plan, or a runbook if the procedure repeats |
+| How earlier drafts of the decision differed | The commit message or the PR description |
+| Another ADR's reasoning | One sentence and a link to that ADR |
+| How-to guidance that follows from the decision | A runbook, or the plugin that owns the subject |
+| A count or inventory true on the day of writing | A reference doc, or one dated sentence |
+
+**State each rejected alternative in a line or two**, with why it lost.
+A comparison that needs more space belongs in a reference doc.
+
+**An existing ADR that breaks these rules is restated when it is next amended or relied on**, not rewritten in place.
+One or more short ADRs restating its decision supersede it, each as a change of its own, and the original stays in place as the full record.
+When several ADRs replace one, its Status names them all: `Superseded by ADR-020, ADR-021`.
+
 ## Format notes
 
-- **One decision per ADR.**
-  If a PR settles two independent structural questions, that is two ADRs, not one with two Decisions.
 - ADRs record **structural / architectural** decisions — the ones a future contributor would otherwise re-litigate.
   A routine implementation choice does not need an ADR.
 - Write the Context so it still makes sense years later, without the PR discussion that produced it.
