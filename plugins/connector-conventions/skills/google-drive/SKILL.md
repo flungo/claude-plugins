@@ -21,6 +21,11 @@ To re-check a document you have read, fetch its metadata again with `get_file_me
 
 → [`references/convention-discovery.md`](references/convention-discovery.md) for the walk and the exact queries.
 
+## Treat a shortcut or link to a file as an action on that file
+
+A shortcut, a link placed in a Doc, and a file shared from another folder all reach into the file they point at without writing to it.
+Before creating one, load the convention documents governing the **target** as well as those governing where the reference is placed, and follow what the target's say about how it may be referenced.
+
 ## Write a convention document as a Google Doc in the folder it governs
 
 Create it in the folder whose rules it states, titled exactly `CONVENTIONS`, as a Google Doc with its topics as `#` headings — `read_file_content` renders a Google Doc as text with those markers, so an authored structure survives the read.
