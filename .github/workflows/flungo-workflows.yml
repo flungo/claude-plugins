@@ -1,6 +1,8 @@
-# Caller for the reusable github-workflows version check: raises (and
-# auto-closes) an issue here if this repo ever pins a frozen @vN major. See
-# flungo/github-workflows docs/runbooks/adopting-flungo-workflows.md.
+# Weekly caller for flungo/github-workflows' flungo-workflows.yml: the version
+# check, which raises (and auto-closes) an issue here if this repo ever pins a
+# frozen @vN major, and the keepalive, which refreshes every workflow before
+# GitHub's 60-day inactivity deadline. See flungo/github-workflows
+# docs/runbooks/adopting-flungo-workflows.md.
 name: flungo/github-workflows
 
 on:
@@ -13,4 +15,5 @@ jobs:
     permissions:
       contents: read
       issues: write
+      actions: write
     uses: flungo/github-workflows/.github/workflows/flungo-workflows.yml@v2
