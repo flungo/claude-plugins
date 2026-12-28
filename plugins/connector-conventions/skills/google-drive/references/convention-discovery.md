@@ -53,10 +53,7 @@ For a second target, walk its chain — the metadata calls are cheap — then re
 
 ## More than one match in a folder
 
-A folder should hold **at most one** convention document.
-
-If several match, apply the one whose title matches a keyword most exactly, and tell the user the others are being ignored.
-Competing rule sets in a single folder have no defined precedence between them, which is the ambiguity the depth ordering exists to remove.
+What to do when a folder holds several, and how to offer normalising them, is in the `convention-documents` skill.
 
 ## When nothing is found
 
