@@ -101,19 +101,21 @@ In brief:
 
 ## CI
 
-Six workflows run here: four adopted from [flungo/github-workflows](https://github.com/flungo/github-workflows) and pinned `@v2`, plus `plugin-validate` and `script-tests`, which exist only in this repo.
+Eight workflow files run here: six adopted from [flungo/github-workflows](https://github.com/flungo/github-workflows) and pinned `@v2`, plus `plugin-validate` and `script-tests`, which exist only in this repo.
+No file that reports a pull request check has a `schedule`: GitHub disables a scheduled file after 60 days without activity, taking every trigger in it, so the link sweep and the weekly `flungo-workflows` run each have a file of their own.
 
 | Workflow | Check | Runs on | Fails when |
 | --- | --- | --- | --- |
 | Markdown lint | `markdown-lint / lint` | PR, push to `main` | markdownlint-cli2 finds anything over `**/*.md`, configured by `.markdownlint-cli2.jsonc` |
 | Markdown links | `markdown-links / internal` | PR, push to `main` | a relative link or heading anchor doesn't resolve, checked offline |
-| Markdown links | `markdown-links / external` | daily 06:00 UTC, manual | an external URL is dead — reported through a single auto-updated issue, never blocking, and skipped on a PR |
+| Markdown links (external) | `markdown-links / external` | daily 06:00 UTC, manual | an external URL is dead — reported through a single auto-updated issue, never blocking, and skipped on a PR |
 | Markdown semantic line breaks | `markdown-sembr / sembr` | PR, push to `main` | two sentences share a source line, the one semantic-line-break MUST rule |
 | Plugin validate | `claude plugin validate` | PR, push to `main`, under `.claude-plugin/`, `plugins/` or its own workflow file | the marketplace manifest or any plugin manifest is broken |
 | Script tests | `python unittest` | PR, push to `main`, under `plugins/*/scripts/`, `plugins/*/tests/` or its own workflow file | a case fails in any `plugins/*/tests/` suite, each run from its own plugin root |
-| flungo/github-workflows | — | weekly Monday 07:00 UTC, manual | never — it raises and auto-closes an issue if this repo pins a frozen `@vN` major |
+| flungo/github-workflows | `flungo-workflows / version-check`, `flungo-workflows / keepalive` | weekly Monday 07:00 UTC, manual | the version check never — it raises and auto-closes an issue if this repo pins a frozen `@vN` major; the keepalive only if a workflow GitHub disabled for inactivity stays off |
+| flungo/github-workflows (keepalive) | `flungo-workflows / keepalive` | PR, push to `main` | a workflow GitHub disabled for inactivity stays off — on a Dependabot or fork PR its read-only token cannot switch one back on |
 
-The three Markdown callers take no path filter, while the two repo-specific workflows do.
+The Markdown callers take no path filter, while the two repo-specific workflows do.
 A path filter stops the check run being created at all on a PR that touches nothing it covers, so a filtered workflow can never be a required context — a cost the Markdown checks decline and these two accept.
 
 The conventions themselves stay in `markdown-standards` (above); only repo-specific facts belong here:
