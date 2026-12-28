@@ -51,6 +51,10 @@ That is strictly better than a plugin recording them, since the rules sit beside
 > **Amended 2026-12-28:** Notion is the second connector, as the `notion` skill, and it keeps every semantic above: a child page titled `CONVENTIONS` governs its parent page and everything beneath it, found from the target's ancestors, the deeper page winning.
 > What the two connectors share — scope by placement, precedence, one document per container, recognised titles, re-checking, capturing a stated rule, and how to write one — moved into a cross-cutting `convention-documents` skill, so each connector skill keeps only `convention-discovery.md` and `behaviours.md`, and `convention-authoring.md` is no longer repeated per connector.
 > Two things were added for both stores, prompted by Notion: a document other agents may have edited is re-checked by its last-modified time before a write it decides, and a rule the user states is proposed and recorded once they agree.
+>
+> **Amended 2026-12-28 (second note):** a convention document's rules are not only about writing.
+> They also cover how content is read and used, how to find it, and how the container may be referenced from elsewhere.
+> Scope is still placement; a reference into a container is an action on its content, so the target's documents govern it alongside those of where the reference is placed.
 
 **Semantics**, verified against the live connector before being written down.
 A document governs its own folder and everything beneath it; where two conflict, the deeper wins; discovery runs once per session and is cached per folder; and one document per folder, so there is never an undefined precedence between peers.

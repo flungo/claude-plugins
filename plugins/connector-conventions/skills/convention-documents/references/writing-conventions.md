@@ -11,6 +11,9 @@ Nest freely below that.
 Second-level headings and deeper are for structure *within* a topic — cases, exceptions, worked examples — and are encouraged where a topic has real internal shape.
 The rule is only that a **topic** starts at the first level, so that the document reads as a flat list of rules with their detail tucked underneath.
 
+Cover what an agent needs to **read, find and reference** the content, not only to write it: what a field means and which copy is authoritative, where each kind of thing is filed, and whether and how the container may be linked to from elsewhere.
+An agent that knows how content was written can find it without searching, and one that knows what it means will not misread it.
+
 Name each heading for the **decision it settles**, since that is what an agent scans to find the rule bearing on what it is doing.
 `Which date to use` earns its place; `Notes on dates` does not.
 

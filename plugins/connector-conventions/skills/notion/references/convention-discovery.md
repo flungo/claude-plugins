@@ -6,7 +6,7 @@ Connector behaviour these steps depend on is in [`behaviours.md`](behaviours.md)
 
 ## The steps
 
-Given a target page, database, data source or row:
+Given a target page, database, data source or row — and, for a reference, each of the page the reference is placed on and the page or database it points at:
 
 1. **Get the ancestor chain in one call.**
    `notion-fetch` the target.

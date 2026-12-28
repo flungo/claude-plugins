@@ -50,6 +50,12 @@ Set `allow_async: false`, so the page exists before you re-run discovery.
 Notion keeps each page's history, and `notion-get-version-changes` reads it where you have edit access, so a convention page needs no "last updated" line of its own.
 How to write its rules is in the `convention-documents` skill.
 
+## Treat a reference to a page as an action on that page
+
+A mention, a link, a relation property, a rollup, a linked view of a database and a synced block all reach into the page or database they point at, without writing to it.
+Before creating one, load the convention pages governing the **target** as well as those governing the page the reference is placed on, and follow what the target's say about how it may be referenced.
+A relation, a rollup or a linked view shows the target's content to whoever can see the page it is placed on, so check that readership too, as below.
+
 ## Check who can see a page before moving it or writing into it
 
 A Notion page inherits its access from its parent.
