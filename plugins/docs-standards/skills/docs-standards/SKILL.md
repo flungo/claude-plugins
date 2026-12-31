@@ -25,7 +25,7 @@ Read the relevant reference before doing the work — each is the authoritative 
 
 - **`references/documentation-model.md`** — the core model: the directory split (`decisions/`, `plans/`, `runbooks/`, `reference/` and `incidents/`), what belongs in each, which style a reference doc is written in, keeping every `README.md` index current in the same commit, the ephemeral two-PR plan lifecycle, the end-of-session staleness scan, and the two callout devices.
   Read it before adding or moving any doc, before revising a reference, or at session end.
-- **`references/adr-template.md`** — the canonical Nygard ADR format (the exact heading shape, the `Date` and `Status` metadata, the `Context` / `Decision` / `Consequences` sections), sequential numbering, and supersession.
+- **`references/adr-template.md`** — the canonical Nygard ADR format (the exact heading shape, the `Date` and `Status` metadata, the `Context` / `Decision` / `Consequences` sections), sequential numbering, supersession, and keeping each ADR to one revocable decision in about 500 words.
   Read it before writing or changing an ADR.
 - **`references/incident-template.md`** — the incident report format (the dated heading, `Date` / `Status` / `Affected`, and the `Summary` / `Impact` / `Timeline` / `Cause` / `Resolution` / `Follow-ups` sections), its status lifecycle, and where what an incident teaches goes instead.
   Read it before opening, updating or resolving an incident report.
